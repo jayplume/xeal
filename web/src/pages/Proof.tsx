@@ -95,12 +95,24 @@ export default function Proof() {
 
       <Section
         title="Where this app lives"
-        text="Apart from the optional gas helper of the Judges' Door, Xeal has no server. Every file of this app is also stored on X Layer, inside the container of the circuit that guards the Judges' Door's front door. A TapeOut gateway serves it only after checking each file against its fingerprint on chain."
+        text={
+          deployment
+            ? "Apart from the optional gas helper of the Judges' Door, Xeal has no server. Every file of this app is also stored on X Layer, inside the container of the circuit that guards the Judges' Door's front door. A TapeOut gateway serves it only after checking each file against its fingerprint on chain."
+            : "Apart from the optional gas helper of the Judges' Door, Xeal has no server. Once launched, every file of this app is also stored on X Layer, inside the container of the circuit that guards the Judges' Door's front door, and a TapeOut gateway serves it only after checking each file against its fingerprint on chain."
+        }
       >
         <Site s={site.data} loading={site.loading && !site.data} />
       </Section>
 
-      <Section title="The seven door rules" text="Each was taped out once by the Xeal deployer and is shared by every event. Open one and run all 256 cases through it on X Layer.">
+      <Section
+        title="The seven door rules"
+        text={
+          rules.length
+            ? 'Each was taped out once by the Xeal deployer and is shared by every event. Open one and run all 256 cases through it on X Layer.'
+            : 'Not taped out yet: the launch tapes out each rule once on processor 0, and every event shares them. Until then, write a rule, or open any TapeOut circuit as a rule and run all 256 cases through it on X Layer.'
+        }
+      >
+        {rules.length > 0 && (
         <div className="overflow-x-auto">
           <table className="w-full text-[0.95rem]">
             <thead className="text-left text-sm text-fog">
@@ -127,6 +139,7 @@ export default function Proof() {
             </tbody>
           </table>
         </div>
+        )}
       </Section>
 
       <Section title="What it costs" text={`Gas measured on X Layer state, priced at the live gas price of ${trimDecimals(formatEther(gwei * 1_000_000_000n), 4)} gwei.`}>
