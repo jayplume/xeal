@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Xeal | Event passes checked by TapeOut circuits on X Layer</title>
+    <meta
+      name="description"
+      content="Xeal is event ticketing where every door's rule is a TapeOut circuit on X Layer. Read the rule before you buy. Nobody can change it after."
+    />
+    <meta name="theme-color" content="#060c16" />
+    <meta name="xeal-hosting" content="%VITE_HOSTING%" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta property="og:title" content="Xeal | Every door is a circuit" />
+    <meta
+      property="og:description"
+      content="Event passes checked at the door by TapeOut circuits on X Layer. Get a pass and walk through the Judges' Door in one tap."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('xeal.theme');
+          if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          document.documentElement.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Xeal needs JavaScript to read X Layer.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

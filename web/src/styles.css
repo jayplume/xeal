@@ -1,0 +1,388 @@
+@import "tailwindcss";
+
+/* ───────────── Type ───────────── */
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url("./assets/fonts/archivo.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "Martian Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url("./assets/fonts/martian-mono.woff2") format("woff2-variations");
+}
+
+/* ───────────── Palette ─────────────
+   ink     page          deck   raised surface   rail  lines
+   chalk   main text     fog    quiet text
+   signal  the yellow: admit, primary action      steel  dark blue: links, secondary marks */
+:root,
+:root[data-theme="dark"] {
+  --c-ink: #060c16;
+  --c-deck: #0b1524;
+  --c-deck-2: #0f1c2f;
+  --c-rail: #1a2b42;
+  --c-chalk: #edf1f6;
+  --c-fog: #8693a7;
+  --c-signal: #f5c400;
+  --c-signal-ink: #0a1628;
+  --c-steel: #6f9ad8;
+  --c-void: #2a3a52;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --c-ink: #f2f4f7;
+  --c-deck: #ffffff;
+  --c-deck-2: #f7f9fb;
+  --c-rail: #d5dbe4;
+  --c-chalk: #0a1628;
+  --c-fog: #556275;
+  --c-signal: #f2be00;
+  --c-signal-ink: #0a1628;
+  --c-steel: #1f4f96;
+  --c-void: #c3ccd8;
+  color-scheme: light;
+}
+
+@theme {
+  --font-sans: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --color-ink: var(--c-ink);
+  --color-deck: var(--c-deck);
+  --color-deck-2: var(--c-deck-2);
+  --color-rail: var(--c-rail);
+  --color-chalk: var(--c-chalk);
+  --color-fog: var(--c-fog);
+  --color-signal: var(--c-signal);
+  --color-signal-ink: var(--c-signal-ink);
+  --color-steel: var(--c-steel);
+  --color-void: var(--c-void);
+
+  --ease-snap: cubic-bezier(0.2, 0.9, 0.1, 1);
+}
+
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+/* ───────────── Base ───────────── */
+html {
+  background: var(--c-ink);
+  color: var(--c-chalk);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+body {
+  min-height: 100dvh;
+  overflow-x: clip;
+  font-stretch: 100%;
+  font-weight: 420;
+  line-height: 1.55;
+}
+::selection {
+  background: var(--c-signal);
+  color: var(--c-signal-ink);
+}
+:focus-visible {
+  outline: 2px solid var(--c-signal);
+  outline-offset: 3px;
+}
+/* In the base layer, so a link styled as a button keeps the button's own text colour. */
+@layer base {
+  a {
+    color: inherit;
+  }
+}
+
+/* Display type: wide and heavy. The type itself is the voice of the brand. */
+.t-display {
+  font-stretch: 122%;
+  font-weight: 830;
+  letter-spacing: -0.025em;
+  line-height: 0.92;
+}
+.t-head {
+  font-stretch: 112%;
+  font-weight: 760;
+  letter-spacing: -0.015em;
+  line-height: 1.02;
+}
+.t-sub {
+  font-stretch: 106%;
+  font-weight: 680;
+  letter-spacing: -0.005em;
+  line-height: 1.15;
+}
+.t-num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+.t-mono {
+  font-family: var(--font-mono);
+  font-weight: 420;
+  letter-spacing: -0.01em;
+  font-size: 0.82em;
+}
+
+/* Denied is not red: it is a void, a hatched surface with no light in it. */
+.void-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    color-mix(in oklab, var(--c-void) 70%, transparent) 0 2px,
+    transparent 2px 9px
+  );
+}
+
+/* Faint engineering grid behind circuit drawings. */
+.grid-paper {
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--c-rail) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--c-rail) 55%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* ───────────── Controls ─────────────
+   Square, heavy, and they move when pressed: a stamp, not a pill.
+   They live in the components layer, so a utility on the same element (lg:hidden, w-24, justify-start) wins. */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0 1.25rem;
+    border: 2px solid var(--c-rail);
+    background: transparent;
+    color: var(--c-chalk);
+    font-stretch: 110%;
+    font-weight: 720;
+    font-size: 0.98rem;
+    letter-spacing: -0.005em;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      transform 140ms var(--ease-snap),
+      box-shadow 140ms var(--ease-snap),
+      border-color 140ms,
+      background-color 140ms,
+      color 140ms;
+  }
+  .btn:hover {
+    border-color: var(--c-chalk);
+  }
+  .btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: none !important;
+  }
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+  .btn-primary {
+    background: var(--c-signal);
+    border-color: var(--c-signal);
+    color: var(--c-signal-ink);
+  }
+  .btn-primary:hover:not(:disabled) {
+    border-color: var(--c-signal);
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--c-chalk);
+  }
+  .btn-solid {
+    background: var(--c-chalk);
+    border-color: var(--c-chalk);
+    color: var(--c-ink);
+  }
+  .btn-solid:hover:not(:disabled) {
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--c-signal);
+  }
+  .btn-sm {
+    min-height: 2.25rem;
+    padding: 0 0.8rem;
+    font-size: 0.86rem;
+    gap: 0.45rem;
+  }
+  .btn-lg {
+    min-height: 3.5rem;
+    padding: 0 1.6rem;
+    font-size: 1.05rem;
+  }
+  /* On a narrow phone a long label wraps instead of pushing the page sideways. */
+  @media (max-width: 26rem) {
+    .btn {
+      white-space: normal;
+      text-align: center;
+      line-height: 1.15;
+      padding-block: 0.55rem;
+    }
+  }
+
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.65rem 0.85rem;
+    background: var(--c-deck-2);
+    border: 2px solid var(--c-rail);
+    color: var(--c-chalk);
+    font: inherit;
+    font-weight: 480;
+    outline: none;
+    transition: border-color 120ms;
+  }
+  .field:focus {
+    border-color: var(--c-signal);
+  }
+  .field::placeholder {
+    color: color-mix(in oklab, var(--c-fog) 75%, transparent);
+  }
+  textarea.field {
+    min-height: 6rem;
+    resize: vertical;
+  }
+  select.field {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--c-fog) 50%),
+      linear-gradient(135deg, var(--c-fog) 50%, transparent 50%);
+    background-position:
+      calc(100% - 18px) 55%,
+      calc(100% - 12px) 55%;
+    background-size: 6px 6px;
+    background-repeat: no-repeat;
+    padding-right: 2.2rem;
+  }
+  .label {
+    display: block;
+    font-stretch: 104%;
+    font-weight: 650;
+    font-size: 0.9rem;
+    margin-bottom: 0.45rem;
+  }
+  .hint {
+    color: var(--c-fog);
+    font-size: 0.84rem;
+    line-height: 1.45;
+  }
+
+  .panel {
+    background: var(--c-deck);
+    border: 2px solid var(--c-rail);
+  }
+  .rule-line {
+    border-top: 2px solid var(--c-rail);
+  }
+  .link {
+    color: var(--c-chalk);
+    text-decoration: underline;
+    text-decoration-color: var(--c-steel);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 120ms;
+  }
+  .link:hover {
+    text-decoration-color: var(--c-signal);
+  }
+
+  /* A pass is a ticket: a perforated edge between its body and its stub. */
+  .perf {
+    background-image: radial-gradient(circle at 6px 50%, var(--c-ink) 4px, transparent 4.5px);
+    background-size: 12px 12px;
+    background-repeat: repeat-y;
+  }
+  .perf-x {
+    background-image: radial-gradient(circle at 50% 6px, var(--c-ink) 4px, transparent 4.5px);
+    background-size: 12px 12px;
+    background-repeat: repeat-x;
+  }
+}
+
+@keyframes live-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.live-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--c-signal);
+  animation: live-dot 2.4s ease-in-out infinite;
+}
+
+/* The front page's one entrance: the headline rises line by line while the seal draws itself. */
+.reveal-line {
+  display: block;
+}
+.reveal .reveal-line {
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.reveal .reveal-line > span {
+  display: block;
+  animation: rise 950ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.reveal .reveal-line + .reveal-line > span {
+  animation-delay: 110ms;
+}
+.reveal-after {
+  animation: fade-in 700ms ease-out 420ms both;
+}
+@keyframes rise {
+  from {
+    transform: translateY(108%);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Current in a live wire: short gaps travel from the signal's source to the gate it feeds. */
+.wire-flow {
+  stroke-dasharray: 2 10;
+  opacity: 0.55;
+  animation: wire-flow 1.1s linear infinite both;
+}
+@keyframes wire-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.scroll-x {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
