@@ -20,7 +20,7 @@ Guests buy or receive a pass (an NFT) and show a live code that changes every fe
 
 Ticket money stays in the contract until the event is over. If the event is cancelled, every buyer takes a full refund themselves, or the organizer refunds everyone in batches. From the first pass on, a door's rule can never change and no door can be added; the organizer can only close a door in an emergency.
 
-The app itself is also stored on X Layer: its files sit in the container of the circuit that guards the Judges' Door's front door, served by TapeOut DeWEB through the TapeKit gateway.
+The app can also be stored on X Layer itself: the publisher puts its files in the container of the circuit that guards the Judges' Door's front door, served by TapeOut DeWEB through the TapeKit gateway. That copy is built and passes the gateway's checks, but it is not stored yet: storing it costs 0.08 OKB.
 
 ## The problem
 
@@ -34,7 +34,7 @@ Who gets in is decided by rules buyers cannot see and organizers can change: whe
 
 **How we reach the first 100 organizers:**
 
-1. **The X Layer and TapeOut communities first.** Their meetups and demo days are full of people who already hold OKB and understand why a public rule matters. We run their doors for free with the gas helper, as the Judges' Door does today.
+1. **The X Layer and TapeOut communities first.** Their meetups and demo days are full of people who already hold OKB and understand why a public rule matters. We run their doors for free with the gas helper, as the Judges' Door does in the demo.
 2. **Every pass is an invitation.** Invite links, QR codes and event pages each lead back to Xeal. A guest who walked through a Xeal door has seen the product work.
 3. **OKX Wallet.** Passes are standard NFTs (ERC-721) that show up in the wallet guests already use, and X Layer gas is low enough that a free pass costs fractions of a cent.
 4. **Conference side events.** Side events at large crypto conferences fight gate crashers and forwarded tickets every week of the season. "No resold passes at this door" as a public rule is a direct answer.
@@ -63,7 +63,7 @@ A door rule over eight facts is a table of 256 answers, and some rules need "or"
 
 Ticket platforms (Eventbrite, Luma) keep the rule in their own database. On-chain ticketing (Unlock Protocol, GET Protocol) puts the ticket on chain, but what the scanner accepts is still the scanning app's own code. POAP records attendance after the fact. Xeal puts the door's decision itself on chain, as a circuit a buyer can read before paying.
 
-Stage, honestly: a working product. Contracts, seven rule circuits, three showcase events and the app on DeWEB on X Layer mainnet; the full flow rehearsed on a fork of mainnet state. No paying organizer yet, and no audit yet.
+Stage, honestly: a working product that is not launched yet. Writing, checking and taping out door rules is live on X Layer mainnet. The contracts, seven rule circuits and three showcase events run on a fork of mainnet state, set up by the same scripts the launch will use. No paying organizer yet, and no audit yet.
 
 ## Known limits
 
@@ -82,8 +82,8 @@ Stage, honestly: a working product. Contracts, seven rule circuits, three showca
 | TapeOut factory (`isCPU`) | Only processors listed by TapeOut count as door rules. |
 | Tape-out (`tapeout`) | The rule editor tapes out new rules from the browser; rules reuse the NAND cell (circuit #105) through REF records, so no transistor tokens are needed. |
 | Circuit NFTs | `linkHost` hands an event to a circuit: the circuit's NFT holder is the organizer. |
-| DeWEB (opener, SiteRegistry, DomainBinding) | The app is stored in the container of the One-entry rule circuit and bound to its gateway name. |
-| TapeKit | Serves the on-chain copy and checks every file's SHA-256 against X Layer. |
+| DeWEB (opener, SiteRegistry, DomainBinding) | Built, not stored yet: the publisher stores the app in the container of the One-entry rule circuit and binds its gateway name. Rehearsed byte for byte on a fork; storing it on mainnet costs 0.08 OKB. |
+| TapeKit | Will serve the on-chain copy, checking every file's SHA-256 against X Layer. The build already passes the gateway's checks. |
 | X Layer | Contracts, passes, payments (OKB, USDT0, USDC), one-second blocks. |
 
 Not used: FabX, TapeCode, TapeSend.

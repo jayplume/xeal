@@ -14,7 +14,7 @@ Every feature below works today on a fork of X Layer mainnet. Xeal's own contrac
 8. **The rule is rebuilt from the chain.** For REF-to-NAND circuits the page rebuilds the plain-words rule from the netlist itself, not from a label.
 9. **All 256 cases checked live.** One tap asks the circuit on X Layer every combination of the eight facts and marks any answer that differs from the netlist.
 10. **An event can belong to a circuit.** `linkHost` hands an event to a TapeOut circuit: whoever holds that circuit's NFT is the organizer, so selling the NFT hands over the event.
-11. **The app lives on X Layer (DeWEB).** Every file of the app is stored in the container of the One-entry rule circuit through TapeOut's SiteRegistry. The circuit that guards the Judges' Door's front door also serves the site.
+11. **The app can live on X Layer (DeWEB).** The publisher stores every file of the app in the container of the One-entry rule circuit through TapeOut's SiteRegistry, so the circuit that guards the Judges' Door's front door also serves the site. Rehearsed byte for byte on a fork; not stored on mainnet yet (0.08 OKB).
 12. **Served through TapeKit.** The gateway reads the files from X Layer and checks each one against its SHA-256 before showing it.
 13. **100% on-chain copy.** The DeWEB build talks only to X Layer's own nodes and calls no server, so the gateway can list it as fully on-chain. `npm run build:deweb`
 14. **The gateway's rules are checked before upload.** The preflight applies the gateway's own path rules, size limits and off-chain reference scan, and refuses a web build. `web/scripts/preflight-deweb.mjs`

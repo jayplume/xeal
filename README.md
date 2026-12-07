@@ -100,8 +100,8 @@ Putting that program on TapeOut gives it three things a database setting never h
 | TapeOut factory | Xeal accepts only processors the factory lists (`isCPU`). |
 | Tape-out | The rule editor tapes out new rules from the browser for the 0.0013 OKB fee. Rules are built from REF records to the NAND cell (circuit #105), so no transistor tokens are needed. |
 | Circuit NFTs | An event can be handed to a circuit (`linkHost`): whoever holds that circuit's NFT runs the event. |
-| DeWEB | The app's own files are stored on X Layer in the container of the One-entry rule circuit, the circuit that guards the Judges' Door's front door. |
-| TapeKit | The gateway serves that copy after checking every file against its SHA-256 on chain. The copy talks only to X Layer's own nodes, so the gateway can show it as 100% on-chain. |
+| DeWEB | Built, not stored yet: the publisher stores the app's own files on X Layer in the container of the One-entry rule circuit, the circuit that guards the Judges' Door's front door. Storing it on mainnet costs 0.08 OKB. |
+| TapeKit | The gateway will serve that copy after checking every file against its SHA-256 on chain. The copy talks only to X Layer's own nodes, so the gateway can show it as 100% on-chain; the build passes the gateway's checks now. |
 | X Layer | Contracts, passes, payments in OKB, USDT0 or USDC, and one-second blocks that make a door scan feel instant. |
 
 ## Measured cost
