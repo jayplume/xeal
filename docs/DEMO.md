@@ -10,7 +10,8 @@ Read the lines in quotes; do what the lines in italics say.
 ## Before you record
 
 - Browser window about 1440 × 900, zoom 100%, dark theme. Close other tabs.
-- Open three tabs: the public web app, the fork app (`http://localhost:5196`, in a private window so the pass is new), and the OKX explorer.
+- Open two tabs: the public web app and the fork app (`http://localhost:5196`, in a private window so the pass is new).
+- On the fork, transaction links lead to the OKX explorer, which cannot see the fork. Don't click them on camera. If the Judges' Door says the gas helper is offline, reload the page once.
 - Record the screen with your voice (macOS: press Cmd + Shift + 5, choose "Record Entire Screen", Options, Microphone: your mic).
 - Speak slowly. If you stumble, keep going: you can cut it later.
 
