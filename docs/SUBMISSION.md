@@ -97,7 +97,7 @@ Not used: FabX, TapeCode, TapeSend.
 
 ## Access links
 
-- Web app: XEAL_APP_URL
+- Web app: https://xeal-chi.vercel.app
 - On-chain copy (DeWEB): not stored yet (the build is ready and passes the TapeKit gateway's checks)
 - Source code: https://github.com/jayplume/xeal
 - Demo video: _added after recording_

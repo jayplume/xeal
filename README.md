@@ -8,7 +8,7 @@ Built for X Layer TapeOut Accelerate (Oct 16 – Dec 7, 2026). Everything here w
 
 | | |
 | --- | --- |
-| Try it, no wallet needed | _web copy: link added at launch_ |
+| Try it, no wallet needed | [xeal-chi.vercel.app](https://xeal-chi.vercel.app) |
 | The same app, stored on X Layer | _not stored yet: the DeWEB copy is built and checked, and costs 0.08 OKB to store_ |
 | Demo video (3 min) | _link added after recording_ |
 | For judges | [docs/SUBMISSION.md](docs/SUBMISSION.md), [docs/FEATURES.md](docs/FEATURES.md) |
